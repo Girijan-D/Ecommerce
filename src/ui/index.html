@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopGenius — AI Fashion Storefront &amp; Shopping Assistant</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">SG</div>
+      <div>
+        <h1>ShopGenius</h1>
+        <p class="subtitle">AI-Powered Fashion Concierge &amp; Hybrid Recommender</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="control-group">
+        <label for="persona-select">Shopper Persona</label>
+        <select id="persona-select"></select>
+      </div>
+
+      <span id="provider-badge" class="badge badge-neutral">Loading...</span>
+
+      <label class="toggle-chip" title="Show Hybrid / Content / CF score breakdown on product cards">
+        <input type="checkbox" id="debug-toggle" />
+        <span>Score Inspector</span>
+      </label>
+
+      <button id="bag-btn" class="bag-btn" type="button">
+        Bag (<span id="bag-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section id="persona-banner" class="persona-banner"></section>
+
+  <main class="workspace">
+    <!-- Left Column: Storefront Feed -->
+    <section class="storefront-pane">
+      <div class="storefront-header">
+        <div>
+          <h2 id="feed-heading">Picked For You</h2>
+          <p id="feed-caption" class="muted">Hybrid recommendations combining style preferences, history &amp; diversity control</p>
+        </div>
+        <div class="filter-bar">
+          <input id="search-input" type="search" placeholder="Filter storefront (e.g. wool coat, sneakers)..." />
+          <input id="max-price-input" type="number" min="5" step="5" placeholder="Max $" />
+          <label class="toggle-chip">
+            <input type="checkbox" id="in-stock-toggle" />
+            <span>In Stock Only</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="category-tabs" class="category-tabs"></div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Right Column: Conversational Shopping Assistant -->
+    <aside class="chat-pane">
+      <div class="chat-header">
+        <div>
+          <h2>Shopping Assistant</h2>
+          <p id="chat-meta" class="muted">Multi-turn memory &amp; grounded tool calling</p>
+        </div>
+        <button id="reset-chat-btn" class="ghost-btn" type="button">New Chat</button>
+      </div>
+
+      <div class="quick-prompts" id="quick-prompts">
+        <button type="button" class="prompt-chip" data-prompt="I need something nice for a weekend trip">Weekend trip (vague)</button>
+        <button type="button" class="prompt-chip" data-prompt="Show me tailored trousers for work under $120">Work trousers &lt; $120</button>
+        <button type="button" class="prompt-chip" data-prompt="Is PROD-0013 in stock?">Check OOS PROD-0013</button>
+        <button type="button" class="prompt-chip" data-prompt="What top and shoes go with PROD-0006?">Outfit pairing</button>
+        <button type="button" class="prompt-chip" data-prompt="Leather sandals in size XXXL under $5">Impossible constraint</button>
+      </div>
+
+      <div id="chat-messages" class="chat-messages"></div>
+
+      <form id="chat-form" class="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask for outfits, budgets, sizes, or alternatives..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="send-btn" class="primary-btn">Send</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Bag Drawer -->
+  <div id="bag-drawer" class="drawer hidden">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Your Shopping Bag</h3>
+        <button id="close-bag-btn" class="ghost-btn" type="button">Close</button>
+      </div>
+      <div id="bag-items" class="bag-items"></div>
+      <div class="drawer-footer">
+        <div class="bag-total">Total: <strong id="bag-total">$0.00</strong></div>
+        <button id="clear-bag-btn" class="ghost-btn" type="button">Clear Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

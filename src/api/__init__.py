@@ -1,0 +1,1 @@
+"""ShopGenius HTTP API package."""
