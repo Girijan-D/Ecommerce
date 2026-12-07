@@ -1,0 +1,24 @@
+{
+  "random_seed": 42,
+  "products_count": 400,
+  "in_stock_count": 375,
+  "out_of_stock_count": 25,
+  "new_arrival_cold_start_count": 20,
+  "users_count": 180,
+  "cold_start_users_count": 15,
+  "interactions_count": 4939,
+  "categories": {
+    "Tops": 77,
+    "Bottoms": 76,
+    "Outerwear": 57,
+    "Dresses & Jumpsuits": 57,
+    "Footwear": 76,
+    "Accessories": 57
+  },
+  "event_types": {
+    "add_to_cart": 851,
+    "view": 2037,
+    "click": 1319,
+    "purchase": 732
+  }
+}
